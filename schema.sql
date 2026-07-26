@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS bd_estetica DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE bd_estetica;
+
 
 CREATE TABLE IF NOT EXISTS configuracion (
   clave VARCHAR(50) PRIMARY KEY,
