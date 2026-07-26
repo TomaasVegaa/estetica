@@ -1,0 +1,250 @@
+:root {
+    --primary: #d4a373;
+    --primary-dark: #b8865a;
+    --secondary: #faedcd;
+    --bg-color: #fefae0;
+    --text-color: #333;
+    --text-muted: #6c757d;
+    --border-color: #e9ecef;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f9;
+    color: var(--text-color);
+    display: flex;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #fff;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    color: var(--primary);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.sidebar-nav li a {
+    display: block;
+    padding: 15px 25px;
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav li a i {
+    width: 25px;
+}
+
+.sidebar-nav li a:hover, .sidebar-nav li a.active {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-bar h1 { margin: 0; font-size: 1.5rem; color: #343a40; }
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* Badges & Buttons */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.badge-warning { background: #ffeeba; color: #856404; }
+.badge-success { background: #d4edda; color: #155724; }
+.badge-danger { background: #f8d7da; color: #721c24; }
+.badge-info { background: #d1ecf1; color: #0c5460; }
+
+.btn-action {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    margin-right: 5px;
+}
+
+.btn-approve { background: #e2f0e5; color: #28a745; }
+.btn-approve:hover { background: #28a745; color: #fff; }
+.btn-cancel { background: #f8e5e7; color: #dc3545; }
+.btn-cancel:hover { background: #dc3545; color: #fff; }
+.btn-complete:hover { filter: brightness(0.9); }
+
+/* Responsive (Mobile First) */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        z-index: 10;
+        background: #fff;
+    }
+    .sidebar h2 {
+        padding: 15px 0;
+        font-size: 1.3rem;
+        margin: 0;
+    }
+    
+    /* Menú tipo "Tabs" deslizable horizontalmente */
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0;
+        padding: 10px 15px;
+        gap: 10px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .sidebar-nav::-webkit-scrollbar {
+        display: none; /* Ocultar scrollbar visual */
+    }
+    .sidebar-nav li {
+        flex: 0 0 auto;
+    }
+    .sidebar-nav li a {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        text-align: center;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        min-width: max-content;
+    }
+    .sidebar-nav li a.active {
+        background: var(--secondary);
+        border-color: var(--primary);
+        color: var(--primary-dark);
+        font-weight: 600;
+    }
+    .sidebar-nav li a i {
+        display: inline-block;
+        width: auto;
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+    .header-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .header-bar h1 {
+        font-size: 1.3rem;
+    }
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+    .filter-bar select {
+        width: 100% !important;
+        margin-bottom: 15px;
+    }
+    .filter-bar > div {
+        margin-left: 0 !important;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .card {
+        padding: 15px;
+        overflow-x: auto;
+    }
+    table th, table td {
+        padding: 10px 5px;
+        font-size: 0.85rem;
+    }
+    
+    /* Arreglos específicos para FullCalendar en móviles */
+    .fc .fc-toolbar.fc-header-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .fc .fc-toolbar-title {
+        font-size: 1.2rem !important;
+    }
+    .fc-button-group {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+    .fc-button-group .fc-button {
+        flex: 1;
+    }
+}
