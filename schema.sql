@@ -1,9 +1,7 @@
-
-
 CREATE TABLE IF NOT EXISTS configuracion (
   clave VARCHAR(50) PRIMARY KEY,
   valor TEXT NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO configuracion (clave, valor) VALUES
 ('banco_nombre', 'Banco Galicia'),
@@ -21,7 +19,7 @@ CREATE TABLE IF NOT EXISTS profesionales (
   email VARCHAR(100),
   telefono VARCHAR(50),
   activo TINYINT(1) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO profesionales (id, nombre, especialidad, foto_url, email, telefono, activo) VALUES
 (1, 'Tamara Gómez', 'Especialista Facial y Cejas', 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=80', 'tamara@ejemplo.com', '54911111111', 1),
@@ -37,7 +35,7 @@ CREATE TABLE IF NOT EXISTS servicios (
   monto_sena DECIMAL(10,2) NOT NULL,
   imagen_url VARCHAR(255),
   activo TINYINT(1) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO servicios (id, nombre, categoria, descripcion, duracion_min, precio, monto_sena, imagen_url, activo) VALUES
 (1, 'Uñas Kapping Gel', 'Manicura', 'Baño de gel sobre uña natural para fortalecer y dar brillo extremo.', 90, 12000.00, 3000.00, 'https://images.unsplash.com/photo-1519014816548-bf5fe059e98b?auto=format&fit=crop&w=600&q=80', 1),
@@ -64,7 +62,7 @@ CREATE TABLE IF NOT EXISTS reservas (
   creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (servicio_id) REFERENCES servicios(id),
   FOREIGN KEY (profesional_id) REFERENCES profesionales(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS bloques_bloqueados (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -74,4 +72,4 @@ CREATE TABLE IF NOT EXISTS bloques_bloqueados (
   hora_fin TIME NOT NULL,
   motivo VARCHAR(255),
   FOREIGN KEY (profesional_id) REFERENCES profesionales(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
